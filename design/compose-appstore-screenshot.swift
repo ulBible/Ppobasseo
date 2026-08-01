@@ -21,7 +21,7 @@ let grad = CGGradient(colorsSpace: cs, colors: [
 ctx.drawLinearGradient(grad, start: CGPoint(x: 0, y: H), end: CGPoint(x: W, y: 0), options: [])
 // 은은한 비네트(아래쪽 살짝 어둡게)
 let vin = CGGradient(colorsSpace: cs, colors: [
-    CGColor(gray: 0, alpha: 0.0), CGColor(gray: 0, alpha: 0.18)
+    CGColor(gray: 0, alpha: 0.0), CGColor(gray: 0, alpha: 0.08)
 ] as CFArray, locations: [0.55, 1])!
 ctx.drawLinearGradient(vin, start: CGPoint(x: W/2, y: H), end: CGPoint(x: W/2, y: 0), options: [])
 
@@ -36,8 +36,11 @@ func draw(_ s: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, y: 
     let sz = str.size()
     str.draw(at: NSPoint(x: (W - sz.width)/2, y: y))
 }
-draw(headline, size: 118, weight: .bold, color: .white, y: H - 330)
-draw(sub, size: 52, weight: .regular, color: NSColor.white.withAlphaComponent(0.82), y: H - 435)
+// 파스텔 배경 위 딥틸 텍스트 (흰색은 파스텔에서 안 읽힘)
+draw(headline, size: 118, weight: .bold,
+     color: NSColor(red: 0.07, green: 0.38, blue: 0.44, alpha: 1), y: H - 330)
+draw(sub, size: 52, weight: .regular,
+     color: NSColor(red: 0.07, green: 0.38, blue: 0.44, alpha: 0.72), y: H - 435)
 
 // 창 캡처 (알파 코너 보존) + 부드러운 그림자
 guard let win = NSImage(contentsOfFile: winPath) else { FileHandle.standardError.write("cannot load \(winPath)\n".data(using: .utf8)!); exit(1) }
