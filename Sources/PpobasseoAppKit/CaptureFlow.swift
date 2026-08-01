@@ -12,6 +12,11 @@ public final class CaptureFlow {
     /// 권한 없을 때 호출 — RootApp이 온보딩 창 열기로 연결.
     public var onNeedsPermission: (() -> Void)?
 
+    /// 캡처 시작 시점의 활성 앱 — 선택이 끝나면 복원해 곧바로 ⌘V가 되게 한다.
+    /// (오버레이가 Esc 수신을 위해 뽑아써를 활성화하므로, 복원이 없으면 캡처 후
+    /// 포커스가 붕 떠서 붙여넣기가 비프음만 낸다 — 실사용 E2E에서 확인된 결함)
+    private var previousApp: NSRunningApplication?
+
     public init() {}
 
     public func start() {
@@ -19,11 +24,26 @@ public final class CaptureFlow {
             onNeedsPermission?()
             return
         }
+        previousApp = NSWorkspace.shared.frontmostApplication
         panel.close()  // 새 캡처 시 기존 패널 교체(스펙 3장)
         overlay.begin { [weak self] selection in
-            guard let self, let selection else { return }
+            guard let self else { return }
+            // 취소든 성공이든 즉시 이전 앱으로 포커스 복귀 — OCR과 병렬로 진행되고,
+            // 결과 패널은 논액티베이팅이라 복원된 포커스를 다시 뺏지 않는다.
+            self.restorePreviousApp()
+            guard let selection else { return }
             Task { await self.process(selection) }
         }
+    }
+
+    private func restorePreviousApp() {
+        guard let app = previousApp,
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier else {
+            previousApp = nil
+            return
+        }
+        app.activate()
+        previousApp = nil
     }
 
     private func process(_ selection: SelectionOverlayController.Selection) async {
