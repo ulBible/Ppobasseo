@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "언어팩이 설치되지 않았어요 — 시스템 설정 > 일반 > 언어 및 지역 > 번역 언어에서 다운로드하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The language pack isn't installed — download it from System Settings > General > Language & Region > Translation Languages"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언어팩이 설치되지 않았어요 — 시스템 설정 > 일반 > 언어 및 지역 > 번역 언어에서 다운로드하세요"
+          }
+        }
+      }
+    },
+    "캡처할 화면을 찾지 못했어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't find the screen to capture"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캡처할 화면을 찾지 못했어요"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

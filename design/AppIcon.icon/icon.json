@@ -1,0 +1,56 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.50196,0.72157,0.79216,1.00000",
+          "srgb:0.27843,0.54902,0.63922,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "layer-pen.png",
+          "name": "pen",
+          "position": {
+            "scale": 0.68,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "glass": true
+        },
+        {
+          "image-name": "layer-box.png",
+          "name": "box",
+          "position": {
+            "scale": 0.68,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.7
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
