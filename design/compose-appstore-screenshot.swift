@@ -61,8 +61,16 @@ win.draw(in: NSRect(x: x, y: y, width: dw, height: dh),
 NSGraphicsContext.current?.restoreGraphicsState()
 
 img.unlockFocus()
-guard let tiff = img.tiffRepresentation, let bm = NSBitmapImageRep(data: tiff) else { exit(1) }
-bm.size = NSSize(width: W, height: H)   // 1x 포인트=픽셀 (2880×1800 정확히)
-guard let png = bm.representation(using: .png, properties: [:]) else { exit(1) }
+// 레티나 lockFocus는 2배 픽셀(5760×3600)로 래스터돼 ASC 규격(2880×1800px 정확)에
+// 걸린다(실측 반려) — 정확한 픽셀 크기의 비트맵에 다시 그려서 저장한다.
+guard let out = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W), pixelsHigh: Int(H),
+                                 bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                 colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { exit(1) }
+out.size = NSSize(width: W, height: H)
+NSGraphicsContext.saveGraphicsState()
+NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: out)
+img.draw(in: NSRect(x: 0, y: 0, width: W, height: H))
+NSGraphicsContext.restoreGraphicsState()
+guard let png = out.representation(using: .png, properties: [:]) else { exit(1) }
 try! png.write(to: URL(fileURLWithPath: outPath))
-print("wrote \(outPath)")
+print("wrote \(outPath) (\(Int(W))x\(Int(H))px)")
