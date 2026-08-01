@@ -8,6 +8,12 @@ import SwiftUI
 //                  (외부에서 screencapture -o -l<id>로 촬영)
 //   hero <panel.png> <out.png>   캡처 장면 연출 이미지 합성 (문서 목업+오버레이+패널)
 let mode = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "dump"
+// 언어 강제는 NSApplication 초기화 전이어야 한다 — 초기화 시점에 언어 스냅샷이 잡힘(실측)
+let storeLangArg = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "ko"
+if storeLangArg == "en" {
+    UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
+    UserDefaults.standard.set("en", forKey: "myLanguage")
+}
 let app = NSApplication.shared
 
 @MainActor
@@ -35,6 +41,9 @@ case "shoot":
         // 사용법: settings-preview shoot <onboarding|settings|panel>
         // 창 하나를 활성 상태로 띄워 촬영 품질 확보 (키 윈도우 아닐 때 버튼이 흐려짐)
         let which = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "onboarding"
+        // 3번째 인자 "en"이면 영어 스토어용: 패널의 내 언어를 en으로, 원문은 프랑스어
+        // (UI 언어 자체는 -AppleLanguages '(en)' argv로 제어)
+        let storeLang = storeLangArg
         app.setActivationPolicy(.accessory)
         // 하니스 프로세스는 앱 번들이 아니라 기본 아이콘이 나온다 — 설치본 아이콘으로 교체
         NSApp.applicationIconImage = NSWorkspace.shared.icon(forFile: "/Applications/Ppobasseo.app")
@@ -46,17 +55,23 @@ case "shoot":
                                 size: NSSize(width: 680, height: 520),
                                 at: NSPoint(x: 400, y: 400), title: "shoot-settings")
         case "panel":
-            let sampleText = """
-            Ppobasseo pulls the text out of anything on your screen. \
-            Drag over an article, a photo, or a video frame — the words land \
-            on your clipboard, ready to paste anywhere.
-            """
+            let sampleText = storeLang == "en"
+                ? """
+                  Ppobasseo extrait le texte de tout ce qui apparaît à l'écran. \
+                  Glissez sur un article, une photo ou une image de vidéo — les mots \
+                  arrivent dans votre presse-papiers, prêts à être collés.
+                  """
+                : """
+                  Ppobasseo pulls the text out of anything on your screen. \
+                  Drag over an article, a photo, or a video frame — the words land \
+                  on your clipboard, ready to paste anywhere.
+                  """
             let ctx = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
             window = makeWindow(
                 ResultPanelView(initialText: sampleText, image: ctx.makeImage()!,
-                                detectedLanguage: "en", onDismiss: {}),
+                                detectedLanguage: storeLang == "en" ? "fr" : "en", onDismiss: {}),
                 size: NSSize(width: 400, height: 430),
                 at: NSPoint(x: 400, y: 400), title: "shoot-panel", transparent: true)
         default:
@@ -116,7 +131,10 @@ case "hero":
         outline.setLineDash([14, 9], count: 2, phase: 0)
         outline.stroke()
         // 상단 모드 배지
-        let badgeText = "뽑아써 — 드래그로 텍스트 추출 · Esc 취소" as NSString
+        let heroLang = args.count > 4 ? args[4] : "ko"
+        let badgeText = (heroLang == "en"
+            ? "Ppobasseo — Drag to Extract Text · Esc to Cancel"
+            : "뽑아써 — 드래그로 텍스트 추출 · Esc 취소") as NSString
         let battrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 26, weight: .semibold),
             .foregroundColor: NSColor.white]
