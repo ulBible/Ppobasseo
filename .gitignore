@@ -7,3 +7,4 @@ dist/
 .superpowers/
 CLAUDE.local.md
 *.provisionprofile
+*.profraw
