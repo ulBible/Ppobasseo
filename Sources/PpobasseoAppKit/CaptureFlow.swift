@@ -42,6 +42,9 @@ public final class CaptureFlow {
             previousApp = nil
             return
         }
+        // macOS 14+ 협조적 활성화: 다른 앱을 activate()로 당겨올 수 없고,
+        // 현재 활성 앱(오버레이 때문에 활성화된 뽑아써)이 명시적으로 양보해야 한다.
+        NSApp.yieldActivation(to: app)
         app.activate()
         previousApp = nil
     }
