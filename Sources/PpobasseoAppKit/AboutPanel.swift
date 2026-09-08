@@ -121,6 +121,8 @@ enum AboutPanel {
 
         let separator = NSAttributedString(string: "  ·  ", attributes: secondary)
         text.append(link("GitHub", "https://github.com/ulBible/Ppobasseo"))
+        text.append(separator)
+        text.append(link("Website", "https://chakchak.works/apps/ppobasseo"))
         if showsSupportLink {
             text.append(separator)
             text.append(link("Support ❤️", "https://github.com/sponsors/ulBible"))

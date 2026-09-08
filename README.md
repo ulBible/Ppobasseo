@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  → <a href="https://chakchak.works/ko/apps/ppobasseo">https://chakchak.works/ko/apps/ppobasseo</a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/macOS-26%2B-blue" alt="macOS 26+">
   <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-orange" alt="Apple Silicon">
